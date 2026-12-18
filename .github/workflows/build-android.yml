@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'Manthan_Android_Capacitor_Source_Official_Logo_Fixed.zip'
+      - 'Manthan_App_Final_User_Icon_Visible.zip'
       - '.github/workflows/build-android.yml'
 
 jobs:
