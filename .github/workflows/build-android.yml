@@ -1,0 +1,54 @@
+name: Build Manthan Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Manthan_Android_Capacitor_Source.zip'
+      - '.github/workflows/build-android.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Extract app source
+        run: |
+          unzip -q Manthan_Android_Capacitor_Source.zip -d app-source
+          find app-source -name package.json
+
+      - name: Install dependencies and build APK
+        run: |
+          cd app-source
+          APP_DIR=$(dirname "$(find . -name package.json -print -quit)")
+          cd "$APP_DIR"
+          npm install
+          if [ -d android ]; then
+            npx cap sync android
+            cd android
+            chmod +x gradlew
+            ./gradlew assembleDebug
+          else
+            echo "Android project not found in source ZIP"
+            exit 1
+          fi
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Manthan-Android-APK
+          path: app-source/**/android/app/build/outputs/apk/debug/*.apk
