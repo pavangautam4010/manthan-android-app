@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'Manthan_Android_Capacitor_Source_Fixed.zip'
+      - 'Manthan_Android_Capacitor_Source_Official_Logo_Fixed.zip'
       - '.github/workflows/build-android.yml'
 
 jobs:
@@ -30,7 +30,7 @@ jobs:
       - name: Extract app source
         run: |
           mkdir -p app-source
-          unzip -q Manthan_Android_Capacitor_Source_Fixed.zip -d app-source
+          Manthan_Android_Capacitor_Source_Official_Logo_Fixed.zip
           APP_DIR=$(dirname "$(find app-source -name package.json -print -quit)")
           echo "APP_DIR=$APP_DIR" >> $GITHUB_ENV
 
