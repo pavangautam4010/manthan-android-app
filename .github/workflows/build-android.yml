@@ -48,7 +48,33 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
+      - name: Apply Manthan App Icon
+        run: |
+          cd "$APP_DIR"
+          mkdir -p android/app/src/main/res
+          python3 -m pip install Pillow
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
 
+          src = Image.open("www/assets/icon.png").convert("RGBA")
+          res = Path("android/app/src/main/res")
+
+          for folder, size in {
+              "mipmap-mdpi":48,
+              "mipmap-hdpi":72,
+              "mipmap-xhdpi":96,
+              "mipmap-xxhdpi":144,
+              "mipmap-xxxhdpi":192
+          }.items():
+              d = res / folder
+              d.mkdir(parents=True, exist_ok=True)
+              icon = src.resize((size,size), Image.Resampling.LANCZOS)
+              icon.save(d / "ic_launcher.png")
+              icon.save(d / "ic_launcher_round.png")
+
+          print("Manthan icon applied")
+          PY
       - name: Build APK
         run: |
           cd "$APP_DIR/android"
