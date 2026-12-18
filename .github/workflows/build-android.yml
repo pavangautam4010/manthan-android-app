@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - - 'Manthan_Android_Capacitor_Source_Fixed.zip'
+      - 'Manthan_Android_Capacitor_Source_Fixed.zip'
       - '.github/workflows/build-android.yml'
 
 jobs:
